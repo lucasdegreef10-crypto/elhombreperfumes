@@ -32,7 +32,13 @@ button,[data-open]{cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;border-bottom:1px solid #ffffff14;animation:up .6s both}
 .lg{font:400 21px Marcellus,Georgia,serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
 .lg i{width:9px;height:9px;background:var(--g);transform:rotate(45deg);box-shadow:0 0 12px var(--g)}
-.top a{font-weight:600;font-size:15px;color:var(--g);text-decoration:none;padding:10px 0}
+.ig{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 6px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);box-shadow:0 0 0 0 #ee2a7b88;animation:igp 2.4s ease-out infinite;transition:transform .2s}
+.ig:hover{transform:translateY(-2px) scale(1.03)}
+.ig svg{width:32px;height:32px;padding:6px;border-radius:50%;background:#ffffff2e;flex:none}
+.ig small{display:none;font-weight:500;opacity:.9}
+@keyframes igp{0%{box-shadow:0 0 0 0 #ee2a7b88}70%{box-shadow:0 0 0 12px #ee2a7b00}100%{box-shadow:0 0 0 0 #ee2a7b00}}
+@media(min-width:700px){.ig small{display:inline}}
+.sub{margin:12px 0 0;color:#e7e4da;font-size:clamp(16px,2vw,19px);max-width:34ch;animation:up .8s .15s both}
 .hg{display:grid;grid-template-areas:"t" "v" "s";gap:4px;padding-block:16px 26px}
 .ht{grid-area:t}.hv{grid-area:v}.hs{grid-area:s}
 .ht h1{font-size:clamp(31px,8.4vw,62px);letter-spacing:-.015em;text-wrap:balance;animation:up .8s .1s both}
@@ -94,9 +100,9 @@ button,[data-open]{cursor:pointer}
 </defs></svg>
 <div class="ann">Envío gratis desde $100.000 <span>Hasta 20% off llevando más decants</span></div>
 <header class="hero"><div class="w">
-<div class="top"><span class="lg"><i></i>El Hombre Perfumes</span><a href="https://www.instagram.com/elhombreperfumes" target="_blank" rel="noopener">Instagram</a></div>
+<div class="top"><span class="lg"><i></i>El Hombre Perfumes</span><a class="ig" href="https://www.instagram.com/elhombreperfumes" target="_blank" rel="noopener" aria-label="Seguime en Instagram, @elhombreperfumes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>Seguime <small>en Instagram</small></a></div>
 <div class="hg">
-<div class="ht"><h1>Tu próximo perfume empieza en <em>5 ml</em></h1><p class="from">Desde&nbsp;<b id="min"></b><span>Originales</span><span>5 y 10 ml</span></p></div>
+<div class="ht"><h1>No compres el frasco sin probarlo en <em>5 ml</em></h1><p class="sub">Conocé el perfume en tu piel por una fracción de lo que cuesta el frasco entero.</p><p class="from">Desde&nbsp;<b id="min"></b><span>Originales</span><span>5 y 10 ml</span></p></div>
 <div class="hv"><div class="stg" id="stg"><div class="halo"></div><div class="ring"></div><div class="ped"></div><div class="dust" id="dust" aria-hidden="true"></div><div id="vb"></div><button class="arw" id="vp" aria-label="Perfume anterior">‹</button><button class="arw" id="vn" aria-label="Perfume siguiente">›</button></div>
 <div class="vi" id="vi"></div></div>
 <div class="hs"><p>Soy Lucas. Fracciono perfumes originales en atomizadores de 5 ml para que los pruebes en tu piel sin pagar el frasco entero. Armás el pedido acá y me lo mandás por WhatsApp.</p>
