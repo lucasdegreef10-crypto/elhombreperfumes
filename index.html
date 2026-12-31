@@ -89,6 +89,19 @@ button,[data-open]{cursor:pointer}
 .how div{border:1px solid #ffffff17;border-radius:14px;padding:12px;font-size:13px;color:#bdbab1;background:#ffffff06}
 .how b{display:block;color:#fff;font-size:15px;line-height:1.2;margin-bottom:3px}
 @media(max-width:420px){.how{gap:8px}.how div{padding:10px}.how b{font-size:14px}}
+#promo{position:relative;isolation:isolate;overflow:hidden;margin-top:14px;border-radius:22px;color:#2a0f0a;background:linear-gradient(115deg,#ffd84f 5%,#ff9a3d 52%,#ff5f57);display:grid;grid-template-columns:minmax(0,1fr) 46%;align-items:center;gap:0 6px;padding:16px;box-shadow:0 14px 40px #ff8a3c40;animation:up .7s .05s both}
+#promo::before{content:"";position:absolute;z-index:-1;right:23%;top:50%;width:900px;aspect-ratio:1;translate:50% -50%;border-radius:50%;background:repeating-conic-gradient(#fff4c04d 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 12%,transparent 85%);mask:radial-gradient(closest-side,#000 12%,transparent 85%);animation:rt 60s linear infinite}
+#promo .pk{display:inline-block;background:#2a0f0a;color:#ffd84f;font-weight:700;font-size:clamp(16px,4.4vw,20px);line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap}
+#promo h2{font-size:clamp(27px,7.4vw,50px);margin-top:10px}
+#promo p{margin:6px 0 0;font-size:15px;line-height:1.3;font-weight:600}
+#promo .pp{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:clamp(32px,8.6vw,56px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-top:6px}
+#promo s{font-size:17px;font-weight:600;letter-spacing:0;opacity:.75}
+#promo .pi{align-self:stretch;position:relative;min-height:150px}
+#promo .pi i{position:absolute;left:50%;top:50%;width:min(158%,560px);aspect-ratio:2/1;translate:-50% -54%;background-size:100% 300%;background-repeat:no-repeat;filter:drop-shadow(0 10px 12px #7a1c0a66);animation:fl 5s ease-in-out infinite}
+#promo .pb{grid-column:1/-1;margin-top:14px;display:flex}
+#promo .add,#promo .st{flex:1;height:50px;background:#2a0f0a;color:#fff;font-weight:700}
+#promo .st{grid-template-columns:1fr 40px 1fr}
+@media(min-width:880px){#promo{grid-template-columns:auto minmax(0,1fr) 230px;gap:0 28px;padding:22px 30px}#promo .pi{height:220px}#promo .pb{grid-column:auto;margin:0}}
 @media(min-width:880px){.hg{grid-template-areas:"t v" "s v";grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center;padding-block:44px 52px}.ht{align-self:end}.hs{align-self:start}.stg{height:440px}.cta a{flex:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -101,6 +114,7 @@ button,[data-open]{cursor:pointer}
 <div class="ann">Envío gratis desde $100.000 <span>Hasta 15% off llevando más decants</span></div>
 <header class="hero"><div class="w">
 <div class="top"><span class="lg"><i></i>El Hombre Perfumes</span><a class="ig" href="https://www.instagram.com/elhombreperfumes" target="_blank" rel="noopener" aria-label="Seguime en Instagram, @elhombreperfumes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>Seguime <small>en Instagram</small></a></div>
+<section id="promo" aria-label="Promo de verano" hidden></section>
 <div class="hg">
 <div class="ht"><h1>No compres el frasco sin probarlo en <em>5 ml</em></h1><p class="sub">Conocé el perfume en tu piel por una fracción de lo que cuesta el frasco entero.</p><p class="from">Desde&nbsp;<b id="min"></b><span>Originales</span><span>5 y 10 ml</span></p></div>
 <div class="hv"><div class="stg" id="stg"><div class="halo"></div><div class="ring"></div><div class="ped"></div><div class="dust" id="dust" aria-hidden="true"></div><div id="vb"></div><button class="arw" id="vp" aria-label="Perfume anterior">‹</button><button class="arw" id="vn" aria-label="Perfume siguiente">›</button></div>
@@ -354,6 +368,7 @@ const DESTACADOS = ["lattafa-khamrah","armaf-club-de-nuit-intense-man","lattafa-
 const PORTADA = ["lattafa-khamrah","tom-ford-ombre-leather","dior-sauvage-eau-forte","parfums-de-marly-sedley","rabanne-1-million","armaf-club-de-nuit-intense-man"]; // frascos de la vitrina de portada
 const DESCUENTOS = [[8,15],[4,10]]; // [cantidad mínima, % de descuento]. Los combos no suman ni se descuentan
 const CATS = {a:"Perfumería árabe",d:"Diseñador",f:"Para ella",n:"Perfumería nicho"};
+const PROMO = ["Combo Versace","Promo de verano"]; // combo destacado arriba de todo y su cartel. Para sacarlo: const PROMO = [];
 const COMBOS = {"Combo Versace":["2 Versace de 5 ml","Dylan Blue y Eros Flame",30000],"Combo Bensimon":["6 Bensimon de 5 ml","Sunset, Re-Code, Blue Night, Blue Night Extreme, EDP y Blue",0],"Combo Khamrah":["4 Khamrah de 5 ml","Khamrah, Qahwa, Dukhan y Waha",34000],"Combo Amber Oud":["4 Amber Oud de 5 ml","Aqua Dubai, Dubai Night, Bleu y Gold",51000]};
 // [categoría, nombre, marca, precio, hoja, columna, fila, filas]
 const DATA = [
@@ -790,6 +805,7 @@ ${rel.length?`<div class="rel"><h4>También te puede gustar</h4><div class="row2
 const B=[...new Set(SOLO.filter(p=>p.b).map(p=>p.b))];
 $("mqt").innerHTML=[...B,...B].map(b=>`<span>${esc(b)}</span>`).join("");{const h=Math.ceil(B.length/2),B2=[...B.slice(h),...B.slice(0,h)].reverse();$("mqt2").innerHTML=[...B2,...B2].map(b=>`<span>${esc(b)}</span>`).join("")}
 $("min").textContent=$f(Math.min(...SOLO.map(p=>p.p)));
+{const p=P.find(p=>p.c=="c"&&p.n==PROMO[0]);if(p){const[t,d,o]=COMBOS[p.n];$("promo").innerHTML=`<div><span class="pk">☀️ ${PROMO[1]}</span><h2>${t}</h2><p>${d}</p><div class="pp">${$f(p.p)}${o?`<s>${$f(o)}</s>`:""}</div></div><div class="pi" aria-hidden="true"><i style="${pos(p).replace("auto 300%","100% 300%")}"></i></div><div class="pb">${slot(p)}</div>`;$("promo").hidden=false}}
 $("crow").innerHTML=P.filter(p=>p.c=="c").map(p=>{const[t,d,o]=COMBOS[p.n];return`<article class="co"><div class="im" style="${pos(p).replace("auto 300%","100% 300%")}">${o>p.p?`<span class="sv">Ahorrás ${$f(o-p.p)}</span>`:""}</div><div class="tx"><div><b>${t}</b><small>${d}</small><span class="pr">${$f(p.p)}</span>${o?`<s>${$f(o)}</s>`:""}</div>${slot(p)}</div></article>`}).join("");
 document.addEventListener("click",e=>{
  if(Date.now()-sw<400&&e.target.closest("#stg"))return;
